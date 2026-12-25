@@ -13,7 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *   data-count                                number counts up (keeps prefix/suffix)
  *   .draw                                     SVG strokes draw themselves
  *   data-line                                 a line that grows with the scroll
- * Nothing runs for reduced motion, so the page is complete without it.
+ * Nothing runs with ?motion=0, so the page is complete without it.
  */
 export default function ScrollFX() {
   useEffect(() => {

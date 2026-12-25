@@ -29,9 +29,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0a1622", width: "device-width", initialScale: 1 };
 
-// Runs before first paint. Turns the scroll film and animations on, unless the
-// visitor prefers reduced motion (add ?motion=1 to the URL to force it on), and falls back to the plain page if the film never starts.
-const boot = `(function(){try{var d=document.documentElement,f=/[?&]motion=1/.test(location.search);if(!f&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!window.__sceneReady)d.classList.remove('motion')},6000)}catch(e){}})()`;
+// Runs before first paint. Turns the scroll film and animations on for every
+// visitor (add ?motion=0 to the URL for the still version), and falls back to the
+// plain page if the film never starts.
+const boot = `(function(){try{var d=document.documentElement;if(/[?&]motion=0/.test(location.search))return;d.classList.add('motion');setTimeout(function(){if(!window.__sceneReady)d.classList.remove('motion')},6000)}catch(e){}})()`;
 
 const jsonLd = {
   "@context": "https://schema.org",

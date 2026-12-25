@@ -5,7 +5,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/** Lenis smooth scrolling, kept in step with GSAP. Skipped for reduced motion. */
+/** Lenis smooth scrolling, kept in step with GSAP. Skipped with ?motion=0. */
 export default function SmoothScroll() {
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion")) return;
