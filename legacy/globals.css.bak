@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f3d2e;    /* forest green: main dark colour (token name kept from v1) */
+  --color-deep: #0a2a20;
+  --color-blue: #1f7a4d;    /* leaf green: links, ticks and small accents */
+  --color-gold: #f5a300;    /* marigold: buttons and highlights */
+  --color-sky: #ffc94a;     /* light marigold, for accents on dark green */
+  --color-paper: #f3e7cc;   /* sand */
+  --color-sheet: #fff8ec;   /* cream */
+  --color-ink: #b3401f;     /* stamp ink */
+  --color-pen: #0f3d2e;
+  --font-display: "Bricolage Grotesque Variable", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Print", cursive;
+}
+
+html { scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+html:not(.lenis) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+body { font-family: var(--font-body); background: var(--color-paper); color: var(--color-navy); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
+.on-paper :focus-visible { outline-color: var(--color-blue); }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Perforated tear-off edge between the counter and the paper sections */
+.perf { position: relative; }
+.perf::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 9px;
+  background: radial-gradient(circle at 11px 0, var(--perf, #0f3d2e) 5px, transparent 5.6px) repeat-x; background-size: 22px 9px; }
+
+/* Rubber stamp */
+.stamp { display: inline-block; font-family: var(--font-display); font-weight: 700; color: var(--color-ink);
+  border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; border-radius: 6px;
+  padding: 0.2em 0.6em; transform: rotate(-4deg); letter-spacing: 0.02em; line-height: 1.2; }
+
+/* ---------- Scroll scene: a day in the shop ---------- */
+.track { height: 0; }
+.caps { display: none; }
+html.scene-on .stage { position: sticky; top: 0; }
+html.scene-on .track { height: 150svh; }
+html.scene-on .caps { display: grid; }
+html.scene-on .steps-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1024px) { html.scene-on .track { height: 300svh; } }
+.cap { grid-area: 1 / 1; align-self: center; opacity: 0; }
+.prog i { display: block; height: 100%; background: #d98a00; transform: scaleX(0); transform-origin: 0 50%; }
+
+.art { position: absolute; inset: 0; overflow: hidden; }
+.sky { position: absolute; inset: 0; }
+.sky-dawn { background: linear-gradient(180deg, #ffd98a 0%, #ffecc2 45%, #fff8ec 100%); }
+.sky-day { opacity: 0; background: linear-gradient(180deg, #e3f1dc 0%, #f6f6e4 50%, #fff8ec 100%); }
+.sky-dusk { opacity: 0; background: linear-gradient(180deg, #f7b655 0%, #f9d79b 55%, #f6e3bd 100%); }
+.sky-night { opacity: 0; background:
+  radial-gradient(1.5px 1.5px at 12% 18%, #fff8ec 50%, transparent 52%), radial-gradient(1.5px 1.5px at 31% 9%, #fff8ec 50%, transparent 52%),
+  radial-gradient(1.5px 1.5px at 58% 14%, #fff8ec 50%, transparent 52%), radial-gradient(1.5px 1.5px at 77% 7%, #fff8ec 50%, transparent 52%),
+  radial-gradient(1.5px 1.5px at 90% 22%, #fff8ec 50%, transparent 52%), radial-gradient(1.5px 1.5px at 45% 27%, #fff8ec 50%, transparent 52%),
+  radial-gradient(120% 90% at 70% 60%, #17513d 0%, #0f3d2e 45%, #0a2a20 100%); }
+
+/* Where the shop sits inside the stage: under the copy on phones, beside it on desktop */
+.board-wrap { position: absolute; left: 0; right: 0; top: 44%; bottom: 4.5rem; container-type: size; }
+@media (min-width: 1024px) { .board-wrap { left: 42%; top: 3.5rem; bottom: 0; } }
+.art-still .board-wrap { inset: 0; }
+.board { position: absolute; left: 50%; top: 50%; width: 600em; height: 600em; margin: -300em 0 0 -300em;
+  font-size: calc(min(100cqw, 100cqh) / 600); perspective: 2600em; }
+.sun, .moon { position: absolute; left: 10em; top: 190em; width: 110em; height: 110em; border-radius: 50%; }
+.sun { background: radial-gradient(circle, #ffb81f 0 58%, rgba(255,184,31,.28) 60% 100%); }
+.moon { left: 440em; top: 40em; width: 64em; height: 64em; opacity: 0; background: #fff3d1; box-shadow: inset -14em -6em 0 #e9d9a8; }
+
+.cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 62%; transform: rotateX(58deg) rotateZ(34deg); }
+.world { position: absolute; left: 100em; top: 220em; width: 400em; height: 300em; transform-style: preserve-3d; }
+.pos { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.up { position: absolute; left: 0; transform-origin: 50% 100%; transform: rotateX(-90deg); transform-style: preserve-3d; }
+.face { position: absolute; left: 0; top: 0; }
+.floor { width: 400em; height: 300em; background: #e6d3a8 repeating-linear-gradient(90deg, rgba(15,61,46,.09) 0 1em, transparent 1em 50em), repeating-linear-gradient(0deg, rgba(15,61,46,.09) 0 1em, transparent 1em 50em); background-color: #e6d3a8; box-shadow: 0 0 0 6em #0f3d2e; }
+.wall-b { background: #fbf1d9; box-shadow: inset 0 0 0 3em #e6d3a8; }
+.wall-l { background: #f1e2bf; box-shadow: inset 0 0 0 3em #dcc797; }
+.dim { position: absolute; inset: 0; background: #0a2a20; opacity: .62; transform: translateZ(2em); pointer-events: none; }
+.shelf { position: absolute; left: 18em; right: 18em; height: 46em; display: flex; align-items: flex-end; gap: 9em; border-bottom: 5em solid #0f3d2e; transform-style: preserve-3d; }
+.prod { display: block; width: 30em; border-radius: 3em 3em 0 0; box-shadow: inset 0 0 0 1.5em rgba(15,61,46,.35); transform: translateZ(1em); }
+.count { position: absolute; right: 0; bottom: 6em; display: flex; align-items: center; gap: .5em; background: #0f3d2e; color: #fff8ec; font-family: var(--font-body); font-weight: 600; line-height: 1; padding: .45em .6em; border-radius: .5em; white-space: nowrap; transform: translateZ(1.5em); }
+.count .low { font-style: normal; background: #f5a300; color: #0f3d2e; padding: .15em .4em; border-radius: .4em; opacity: 0; }
+.swap { position: relative; display: inline-block; min-width: 1.3em; text-align: right; }
+.swap i { font-style: normal; display: block; }
+.swap i + i { position: absolute; right: 0; top: 0; opacity: 0; }
+.board-sign { position: absolute; left: 34%; top: 22%; width: 5.4em; height: 2.2em; background: #0f3d2e; color: #fff8ec; border-radius: .25em; font-family: var(--font-display); font-weight: 700; line-height: 2.2em; text-align: center; transform: translateZ(1.5em); }
+.board-sign span { position: absolute; inset: 0; }
+.board-sign [data-open] { opacity: 0; background: #f5a300; color: #0f3d2e; border-radius: .25em; }
+.txt { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; font-family: var(--font-body); line-height: 1.15; padding: .5em .6em; }
+.tablet { background: #fff8ec; border: 3em solid #0a2a20; border-radius: 6em; color: #0f3d2e; transform: rotateX(-72deg); }
+.tablet .big { font: 800 2.3em/1 var(--font-display); text-align: left; align-self: flex-start; }
+.tablet small { opacity: 0; font-size: .82em; white-space: nowrap; }
+.slip { background: #fffdf6; color: #0f3d2e; box-shadow: 0 0 0 .6em rgba(15,61,46,.25); }
+.slip .txt { padding: .5em; gap: .15em; }
+.slip em { font-style: normal; font-weight: 700; color: #1f7a4d; opacity: 0; }
+.bill, .order, .parcel { opacity: 0; }
+.ticket { background: #0f3d2e; color: #fff8ec; border-radius: 6em; box-shadow: 0 0 0 2em #f5a300; }
+.ticket b, .slip b { font-family: var(--font-display); font-weight: 700; }
+.shutter-frame { box-shadow: inset 0 0 0 4em #0a2a20; }
+.shutter { position: absolute; inset: 0; transform-origin: 50% 0; background: #14513c repeating-linear-gradient(180deg, rgba(10,42,32,.55) 0 2em, transparent 2em 14em); color: #fff8ec; }
+.sum { align-items: center; text-align: center; gap: .2em; opacity: 0; }
+.sum b { font: 800 3.4em/1 var(--font-display); color: #ffc94a; }
+.sum small { opacity: .8; font-size: .75em; margin-top: .4em; }

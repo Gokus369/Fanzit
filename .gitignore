@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+
+# Original 4K renders (web-sized copies are in public/frames)
+*-4k-frames/
+*.tsbuildinfo
